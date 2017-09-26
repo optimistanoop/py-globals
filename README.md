@@ -1,12 +1,12 @@
-# pyglobal
+# py-globals
 
-`pyglobal` empowers us to use all global functions available in python.
+`py-globals` empowers us to use all global functions available in python.
 
 
 ### Usage
 
 ``` 
-let py = require('pyglobal');
+let py = require('py-globals');
 
 py.range(5);
 
