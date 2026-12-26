@@ -1,0 +1,30 @@
+import { PyIterator } from 'pyglobal';
+type I<T> = Iterable<T>;
+
+export function accumulate<T>(iterable: I<T>, func?: ((total: T, item: T) => T) | null, options?: { initial?: T | null }): PyIterator<T>;
+export function accumulate<T>(iterable: I<T>, options: { func?: ((total: T, item: T) => T) | null; initial?: T | null }): PyIterator<T>;
+export function batched<T>(iterable: I<T>, n: number): PyIterator<readonly T[]>;
+export function chain<T>(...iterables: I<T>[]): PyIterator<T>;
+export namespace chain { function from_iterable<T>(iterable: I<I<T>>): PyIterator<T>; }
+export function combinations<T>(iterable: I<T>, r: number): PyIterator<readonly T[]>;
+export function combinations_with_replacement<T>(iterable: I<T>, r: number): PyIterator<readonly T[]>;
+export function compress<T>(data: I<T>, selectors: I<any>): PyIterator<T>;
+export function count(start?: number, step?: number): PyIterator<number>;
+export function cycle<T>(iterable: I<T>): PyIterator<T>;
+export function dropwhile<T>(predicate: (item: T) => unknown, iterable: I<T>): PyIterator<T>;
+export function filterfalse<T>(predicate: ((item: T) => unknown) | null, iterable: I<T>): PyIterator<T>;
+export function groupby<T>(iterable: I<T>): PyIterator<readonly [T, PyIterator<T>]>;
+export function groupby<T, K>(iterable: I<T>, key: ((item: T) => K) | { key: (item: T) => K }): PyIterator<readonly [K, PyIterator<T>]>;
+export function islice<T>(iterable: I<T>, stop: number | null): PyIterator<T>;
+export function islice<T>(iterable: I<T>, start: number | null, stop: number | null, step?: number | null): PyIterator<T>;
+export function pairwise<T>(iterable: I<T>): PyIterator<readonly [T, T]>;
+export function permutations<T>(iterable: I<T>, r?: number | null): PyIterator<readonly T[]>;
+export function product<T>(iterable: I<T>, options: { repeat: number }): PyIterator<readonly T[]>;
+export function product<A, B>(a: I<A>, b: I<B>): PyIterator<readonly [A, B]>;
+export function product<A, B, C>(a: I<A>, b: I<B>, c: I<C>): PyIterator<readonly [A, B, C]>;
+export function product(...iterables: any[]): PyIterator<readonly any[]>;
+export function repeat<T>(object: T, times?: number | { times: number }): PyIterator<T>;
+export function starmap<R>(fn: (...args: any[]) => R, iterable: I<I<any>>): PyIterator<R>;
+export function takewhile<T>(predicate: (item: T) => unknown, iterable: I<T>): PyIterator<T>;
+export function tee<T>(iterable: I<T>, n?: number): readonly PyIterator<T>[];
+export function zip_longest(...iterables: any[]): PyIterator<readonly any[]>;

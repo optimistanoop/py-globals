@@ -1,13 +1,7 @@
-function range(limit){
-	let result = [];
-	for(var i = 0; i < limit; i++){
-		result.push(i);
-	}
-	return result;
-}
+'use strict';
+const math = require('./math');
+const random = require('./random');
+const itertools = require('./itertools');
+const collections = require('./collections');
 
-
-function max( ... arr){
-	return Math.max(...arr);
-}
-module.exports = {range, max};
+module.exports = { math, random, itertools, collections };

@@ -1,11 +1,29 @@
 {
   "name": "py-globals",
-  "version": "1.0.2",
-  "description": "\"pyglobal empowers us to use all global functions available in python\"",
+  "version": "2.0.0",
+  "description": "Python's math, random, itertools and collections modules for JavaScript",
+  "repository": { "type": "git", "url": "git+https://github.com/optimistanoop/py-globals.git" },
+  "homepage": "https://github.com/optimistanoop/py-globals#readme",
+  "bugs": "https://github.com/optimistanoop/py-globals/issues",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./math": { "types": "./math.d.ts", "default": "./math.js" },
+    "./random": { "types": "./random.d.ts", "default": "./random.js" },
+    "./itertools": { "types": "./itertools.d.ts", "default": "./itertools.js" },
+    "./collections": { "types": "./collections.d.ts", "default": "./collections.js" },
+    "./package.json": "./package.json"
   },
+  "files": ["*.js", "*.d.ts", "LICENSE-PYTHON.txt"],
+  "browser": { "crypto": false },
+  "engines": { "node": ">=16" },
+  "scripts": {
+    "test": "node --test test/python.test.js test/behaviour.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": { "pyglobal": "~2.0.0" },
+  "keywords": ["python", "standard library", "math", "random", "itertools", "collections", "combinations", "counter", "deque", "namedtuple", "mersenne twister"],
   "author": "Anoop Kumar",
   "license": "ISC"
 }
